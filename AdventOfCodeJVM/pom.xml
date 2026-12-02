@@ -16,8 +16,8 @@
     <name>Advent Of Code, JVM-based</name>
 
     <properties>
-        <maven.compiler.release>21</maven.compiler.release>
-        <kotlin.version>2.0.0</kotlin.version>
+        <maven.compiler.release>25</maven.compiler.release>
+        <kotlin.version>2.4.0</kotlin.version>
         <junit.version>4.13.2</junit.version>
     </properties>
 
@@ -58,7 +58,7 @@
                 <executions>
                     <execution>
                         <id>compile</id>
-                        <phase>compile</phase>
+                        <phase>process-sources</phase>
                         <goals>
                             <goal>compile</goal>
                         </goals>
