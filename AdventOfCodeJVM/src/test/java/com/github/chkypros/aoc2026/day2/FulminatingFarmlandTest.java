@@ -22,4 +22,10 @@ public class FulminatingFarmlandTest extends AbstractSolutionTest {
         var answer = solution.solvePartOne(Stream.of("oy"));
         checkAnswer(2L, answer);
     }
+
+    @Test
+    public void partTwo_sample() {
+        var answer = solution.solvePartTwo(Stream.of("rybryb"));
+        checkAnswer(32L, answer);
+    }
 }

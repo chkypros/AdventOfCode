@@ -2,7 +2,10 @@ package com.github.chkypros.aoc2026.day2;
 
 import com.github.chkypros.aoc_template.AbstractSolution;
 
+import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.stream.Gatherers;
 import java.util.stream.Stream;
 
@@ -10,12 +13,12 @@ public class FulminatingFarmland extends AbstractSolution {
 
     private static final Map<Character, Integer> WAYPOINT_INDEXES
             = Map.of(
-                'r', 1,
-                'o', 2,
-                'y', 3,
-                'g', 4,
-                'b', 5,
-                'v', 6
+                'o', 1,
+                'y', 2,
+                'g', 3,
+                'b', 4,
+                'v', 5,
+                'r', 6
             );
 
     @Override
@@ -30,6 +33,33 @@ public class FulminatingFarmland extends AbstractSolution {
                 .sum();
 
         return firstDistance + restDistances;
+    }
+
+    @Override
+    public Long solvePartTwo(Stream<String> stream) {
+        List<Map.Entry<Character, Long>> sortedInstructions = stream.flatMapToInt(String::chars)
+                .mapToObj(c -> (char) c)
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .entrySet()
+                .stream()
+                .filter(e -> !e.getValue().equals(0L))
+                .sorted(this::comparingWaypointsDescending)
+                .toList();
+
+        long distance = 0L;
+        Character current = 'r';
+        for (Map.Entry<Character, Long> instruction : sortedInstructions) {
+            Character next = instruction.getKey();
+            distance += distance(current, next) + (instruction.getValue() - 1) * 6;
+            current = next;
+        }
+        return distance;
+    }
+
+    private int comparingWaypointsDescending(Map.Entry<Character, Long> first, Map.Entry<Character, Long> second) {
+        Integer firstIndex = WAYPOINT_INDEXES.get(first.getKey());
+        Integer secondIndex = WAYPOINT_INDEXES.get(second.getKey());
+        return secondIndex.compareTo(firstIndex);
     }
 
     private long distance(Character current, Character next) {
