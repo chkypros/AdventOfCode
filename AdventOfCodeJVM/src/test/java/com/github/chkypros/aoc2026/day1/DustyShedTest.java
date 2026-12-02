@@ -15,6 +15,7 @@ public class DustyShedTest extends AbstractSolutionTest {
         this.solution = new DustyShed();
 
         this.expectedAnswerPartOneSample = 186276L;
+        this.expectedAnswerPartTwoSample = 193050L;
     }
 
     @Test

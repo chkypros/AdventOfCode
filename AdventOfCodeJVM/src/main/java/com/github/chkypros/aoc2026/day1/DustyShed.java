@@ -19,4 +19,15 @@ public class DustyShed extends AbstractSolution {
                 .map(Map.Entry::getKey)
                 .reduce(1L, (a, b) -> a * b);
     }
+
+    @Override
+    public Long solvePartTwo(Stream<String> stream) {
+        return stream.map(Long::parseLong)
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .entrySet().stream()
+                .sorted(Map.Entry.comparingByValue())
+                .limit(3)
+                .map(Map.Entry::getKey)
+                .reduce(1L, (a, b) -> a * b);
+    }
 }
