@@ -1,5 +1,6 @@
 package com.github.chkypros.aoc2020.day16;
 
+import com.github.chkypros.aoc_common.Range;
 import com.github.chkypros.aoc_template.AbstractSolution;
 
 import java.util.*;
@@ -160,13 +161,5 @@ public class TicketTranslation extends AbstractSolution {
         final Range highRange;
         public Field(String name, Range lowRange, Range highRange) { this.name = name; this.lowRange = lowRange; this.highRange = highRange; }
         boolean isValid(int value) { return lowRange.contains(value) || highRange.contains(value); }
-    }
-
-    static class Range {
-        final int start;
-        final int end;
-        Range(int start, int end) { this.start = start; this.end = end; }
-        boolean contains(int value) { return start <= value && value <= end; }
-        @Override public String toString() { return "[" + start + "-" + end + "]"; }
     }
 }

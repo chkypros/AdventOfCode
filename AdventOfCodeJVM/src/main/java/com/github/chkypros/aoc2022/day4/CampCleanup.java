@@ -1,5 +1,6 @@
 package com.github.chkypros.aoc2022.day4;
 
+import com.github.chkypros.aoc_common.Range;
 import com.github.chkypros.aoc_template.AbstractSolution;
 import com.github.chkypros.aoc_common.Pair;
 
@@ -36,13 +37,4 @@ public class CampCleanup extends AbstractSolution {
                 );
     }
 
-    private record Range(int start, int end) {
-        boolean isSupersetOf(Range other) {
-            return start <= other.start && end >= other.end;
-        }
-
-        boolean isOverlappingWith(Range other) {
-            return !(start > other.end || end < other.start);
-        }
-    }
 }

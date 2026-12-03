@@ -1,5 +1,6 @@
 package com.github.chkypros.aoc2020.day10;
 
+import com.github.chkypros.aoc_common.Range;
 import com.github.chkypros.aoc_template.AbstractSolution;
 
 import java.util.ArrayList;
@@ -80,9 +81,9 @@ public class AdapterArray extends AbstractSolution {
     }
 
     private Long calculateSubArrangements(List<Integer> adapterDiffs, Range range) {
-        final long possibleArrangements = 1L << range.end - range.start;
+        final long possibleArrangements = 1L << range.end() - range.start();
         return LongStream.range(0, possibleArrangements)
-            .mapToObj(inclusionMap  -> constructReducedAdapterDiffList(inclusionMap, adapterDiffs.subList(range.start, range.end + 1)))
+            .mapToObj(inclusionMap  -> constructReducedAdapterDiffList(inclusionMap, adapterDiffs.subList(range.start(), range.end() + 1)))
             .filter(this::isValidArrangement)
             .count();
     }
@@ -106,12 +107,5 @@ public class AdapterArray extends AbstractSolution {
 
     private boolean isValidArrangement(List<Integer> adapterDiffs) {
         return adapterDiffs.stream().noneMatch(d -> d > 3);
-    }
-
-    public static class Range {
-        final int start;
-        final int end;
-        Range(int start, int end) { this.start = start; this.end = end; }
-        @Override public String toString() { return "[" + start + "-" + end + ")"; }
     }
 }
